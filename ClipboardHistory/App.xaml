@@ -1,0 +1,56 @@
+<Application x:Class="ClipboardHistory.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ClipboardHistory"
+             xmlns:conv="clr-namespace:ClipboardHistory.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- 颜色资源 -->
+        <Color x:Key="PrimaryColor">#B3D9FF</Color>
+        <Color x:Key="BackgroundColor">#F5F8FC</Color>
+        <Color x:Key="CardBackground">#FFFFFF</Color>
+        <Color x:Key="HighlightColor">#D0E8FF</Color>
+        <Color x:Key="PrimaryText">#1A1A2E</Color>
+        <Color x:Key="SecondaryText">#6B7280</Color>
+        <Color x:Key="PinColor">#3B82F6</Color>
+        <Color x:Key="DividerColor">#E5E7EB</Color>
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#B3D9FF" />
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#F5F8FC" />
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="HighlightBrush" Color="#D0E8FF" />
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#1A1A2E" />
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6B7280" />
+        <SolidColorBrush x:Key="PinBrush" Color="#3B82F6" />
+        <SolidColorBrush x:Key="DividerBrush" Color="#E5E7EB" />
+
+        <!-- 转换器 -->
+        <conv:ContentTypeToTextVisibilityConverter x:Key="ContentTypeToTextVisibility" />
+        <conv:ContentTypeToImageVisibilityConverter x:Key="ContentTypeToImageVisibility" />
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+        <conv:InverseBoolConverter x:Key="InverseBool" />
+        <conv:BoolToOpacityConverter x:Key="BoolToOpacity" />
+
+        <!-- 卡片样式 -->
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                BorderThickness="0"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>
